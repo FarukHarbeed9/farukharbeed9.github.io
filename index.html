@@ -6,7 +6,7 @@
     <title>Blast Bunch – Games</title>
     <meta
       name="description"
-      content="The Blast Bunch team makes small pixel-art games for Android, including Blast Bunch."
+      content="The Blast Bunch team makes small pixel-art games for iPhone and Android, including Blast Bunch."
     />
     <link rel="icon" type="image/png" href="favicon.png" />
     <style>
@@ -186,6 +186,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
+        justify-content: center;
         margin-top: 20px;
       }
 
@@ -225,6 +226,34 @@
         margin-top: 6px;
         font-size: 8px;
         opacity: 0.8;
+      }
+
+      .available {
+        margin: 24px 0 0;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      /* Store badges side by side, centred, same height; Apple asks for clear space of at
+         least a quarter of the badge height around it. They wrap onto two rows if needed. */
+      .stores {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+        margin-top: 14px;
+      }
+
+      .stores a {
+        display: block;
+        line-height: 0;
+      }
+
+      .stores img {
+        display: block;
+        width: auto;
+        height: 56px;
       }
 
       ul.facts {
@@ -286,6 +315,16 @@
           flex-direction: column;
         }
 
+        /* Two badges + gap fit side by side down to ~340 px wide screens, never below
+           Apple's 40 px minimum height. */
+        .stores {
+          gap: 12px;
+        }
+
+        .stores img {
+          height: clamp(40px, calc((100vw - 76px) / 6.8), 56px);
+        }
+
         .btn {
           text-align: center;
         }
@@ -304,8 +343,8 @@
         <span class="tag">INDIE GAME DEVELOPER</span>
         <h1>BLAST BUNCH</h1>
         <p>
-          Hi! I make small, colourful pixel-art games for Android: quick to pick up, fun in short
-          bursts, and playable offline. Everything in them, from the art to the chiptune music, is
+          Hi! I make small, colourful pixel-art games for iPhone and Android: quick to pick up, fun
+          in short bursts, and playable offline. Everything in them, from the art to the chiptune music, is
           made from scratch.
         </p>
       </header>
@@ -341,15 +380,27 @@
             </ul>
           </div>
         </div>
-        <div class="buttons">
-          <!-- Placeholder until the public launch: the listing only opens for testers so far.
-               At launch, change the label to "GET IT ON GOOGLE PLAY" and remove the <small>. -->
-          <a
-            class="btn play"
-            href="https://play.google.com/store/apps/details?id=com.farukharbeed.blastbunch"
-          >
-            GOOGLE PLAY<small>COMING SOON</small>
+        <p class="available">Available on iPhone and Android</p>
+        <!-- The official store badges, unchanged: both drawn at the same height. -->
+        <div class="stores">
+          <a href="https://apps.apple.com/app/blast-bunch/id6830381296">
+            <img
+              src="assets/app-store-badge.svg"
+              width="120"
+              height="40"
+              alt="Download on the App Store"
+            />
           </a>
+          <a href="https://play.google.com/store/apps/details?id=com.farukharbeed.blastbunch">
+            <img
+              src="assets/google-play-badge.png"
+              width="478"
+              height="142"
+              alt="Get it on Google Play"
+            />
+          </a>
+        </div>
+        <div class="buttons">
           <a class="btn" href="/blastbunch-privacy/">PRIVACY POLICY</a>
         </div>
       </section>
